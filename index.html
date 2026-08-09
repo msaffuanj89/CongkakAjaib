@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Congkak Ajaib by Cikgu Saffuan</title>
+  <link rel="stylesheet" href="styles.css?v=20260809-solve2">
+</head>
+<body>
+  <main class="app">
+    <button id="languageToggleBtn" class="language-toggle" type="button" aria-label="Tukar bahasa">BM / EN</button>
+
+    <section id="welcomeScreen" class="welcome-screen" aria-label="Halaman alu-aluan Congkak Ajaib">
+      <div class="welcome-copy">
+        <p class="eyebrow">Mode Pola Ajaib</p>
+        <h1>Congkak Ajaib <span>by Cikgu Saffuan</span></h1>
+        <p class="lead">Pilih level yang dibuka. Setiap level ada strategi berbeza: imbangan asas, bucu berkuasa, bucu terkunci, had langkah, ingat pola, dan cabaran master.</p>
+      </div>
+
+      <div class="level-select-panel" aria-label="Pemilihan level">
+        <div class="level-select-head">
+          <div>
+            <p class="eyebrow">Progress Level</p>
+            <h2>Pilih Misi</h2>
+          </div>
+          <strong id="progressText">Level 1 dibuka</strong>
+        </div>
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-label="Permainan Congkak Ajaib">
+      <header class="game-header">
+        <button id="backBtn" class="back-btn" type="button">Pilih Level</button>
+        <div class="mission-panel">
+          <p class="eyebrow"><span id="levelNumber">Level 1</span></p>
+          <h2 id="levelName">Seimbang Asas</h2>
+          <p id="missionText">Susun guli supaya jumlah setiap sisi adalah sama.</p>
+          <p id="winCondition" class="win-condition">Syarat menang: Atas = Kanan = Bawah = Kiri.</p>
+        </div>
+      </header>
+
+      <div class="actions" aria-label="Kawalan permainan">
+        <button id="startBtn" class="primary" type="button">Mula Level</button>
+        <button id="checkBtn" type="button">Semak</button>
+        <button id="solveBtn" type="button">Selesaikan</button>
+        <button id="undoBtn" type="button">Undo</button>
+        <button id="resetBtn" type="button">Reset</button>
+        <button id="levelSelectBtn" type="button">Pilih Level</button>
+      </div>
+
+      <section class="board-wrap" aria-label="Papan permainan Congkak Ajaib">
+        <div class="rail rail-top"></div>
+        <div class="rail rail-right"></div>
+        <div class="rail rail-bottom"></div>
+        <div class="rail rail-left"></div>
+        <div id="board" class="board"></div>
+        <div class="center-panel">
+          <div id="timer" class="timer">00:00</div>
+          <h2>Congkak Ajaib <span>by Cikgu Saffuan</span></h2>
+          <div id="removedBowl" class="removed-bowl" aria-label="Mangkuk guli keluar">
+            <span id="removedBowlLabel" class="removed-label">Guli Keluar</span>
+            <span id="removedMarbles" class="removed-marbles"></span>
+            <span id="removedCount" class="removed-count">0</span>
+          </div>
+          <div id="challengeInfo" class="challenge-info">Pola asal akan dipaparkan sebelum misi bermula.</div>
+        </div>
+      </section>
+
+      <div class="info-panel game-info-panel" aria-label="Maklumat permainan">
+        <div class="sums" aria-label="Jumlah sisi">
+          <div><span>Atas</span><strong id="sumTop">0</strong></div>
+          <div><span>Kanan</span><strong id="sumRight">0</strong></div>
+          <div><span>Bawah</span><strong id="sumBottom">0</strong></div>
+          <div><span>Kiri</span><strong id="sumLeft">0</strong></div>
+        </div>
+        <div class="meta-stats">
+          <div><span>Gerakan</span><strong id="moveCount">0</strong></div>
+          <div><span>Skor</span><strong id="scoreValue">0</strong></div>
+          <div><span>Selesai</span><strong id="playCount">0 kali</strong></div>
+          <div><span>Status Pola</span><strong id="patternStatus">Belum Tepat</strong></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="resultModal" class="result-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="result-card">
+      <p class="eyebrow">Berjaya</p>
+      <h2 id="modalTitle">Tahniah!</h2>
+      <p id="modalText">Anda berjaya menyelesaikan level ini.</p>
+      <div class="modal-actions">
+        <button id="nextLevelBtn" class="primary" type="button">Level Seterusnya</button>
+        <button id="modalReplayBtn" type="button">Main Lagi Level Ini</button>
+        <button id="modalLevelsBtn" type="button">Pilih Level</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="game.js?v=20260809-solve2"></script>
+</body>
+</html>
